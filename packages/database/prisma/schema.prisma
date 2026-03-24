@@ -1,0 +1,131 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// Enums
+// ============================================================
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Locale {
+  EN
+  VI
+}
+
+enum AuthProvider {
+  LOCAL
+  GOOGLE
+  FACEBOOK
+}
+
+enum NotificationType {
+  SYSTEM
+  REMINDER
+  ACHIEVEMENT
+  SOCIAL
+  PROMOTION
+}
+
+// ============================================================
+// User & Auth
+// ============================================================
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  password      String?
+  image         String?
+  role          Role     @default(USER)
+  locale        Locale   @default(EN)
+  emailVerified Boolean  @default(false)
+  isActive      Boolean  @default(true)
+  provider      AuthProvider @default(LOCAL)
+  providerId    String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  refreshTokens    RefreshToken[]
+  notifications    Notification[]
+  pushSubscriptions PushSubscription[]
+
+  @@index([email])
+  @@index([provider, providerId])
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+}
+
+// ============================================================
+// Notifications & Push
+// ============================================================
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  type      NotificationType @default(SYSTEM)
+  title     String
+  message   String
+  data      Json?
+  read      Boolean          @default(false)
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+  @@index([userId, createdAt])
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ============================================================
+// Notification Templates
+// ============================================================
+
+model NotificationTemplate {
+  id          String           @id @default(cuid())
+  key         String           @unique
+  type        NotificationType @default(SYSTEM)
+  titleEn     String
+  titleVi     String
+  messageEn   String
+  messageVi   String
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}

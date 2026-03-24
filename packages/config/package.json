@@ -1,0 +1,17 @@
+{
+  "name": "@monorepo/config",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    "./tsconfig": "./tsconfig.base.json",
+    "./biome": "./biome.json",
+    "./tailwind": "./tailwind.preset.js",
+    "./tailwind.preset": "./tailwind.preset.js"
+  },
+  "files": ["tsconfig.base.json", "biome.json", "tailwind.preset.js"],
+  "dependencies": {
+    "tailwindcss-animate": "^1.0.7"
+  }
+}
