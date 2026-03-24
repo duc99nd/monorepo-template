@@ -8,7 +8,7 @@
     "./globals.css": "./src/globals.css"
   },
   "scripts": {
-    "lint": "biome check src/",
+    "lint": "eslint src/",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },

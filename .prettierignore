@@ -1,0 +1,8 @@
+node_modules
+.next
+dist
+coverage
+.turbo
+bun.lock
+packages/database/src/schemas/index.ts
+packages/database/scripts

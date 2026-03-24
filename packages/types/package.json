@@ -8,8 +8,10 @@
     ".": "./src/index.ts",
     "./*": "./src/*.ts"
   },
-  "files": ["src"],
+  "files": [
+    "src"
+  ],
   "scripts": {
-    "lint": "biome check src/"
+    "lint": "eslint src/"
   }
 }

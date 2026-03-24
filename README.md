@@ -8,7 +8,7 @@ A full-stack monorepo template built with **Next.js** + **NestJS** using **Turbo
 - **Backend**: NestJS 11, Prisma, PostgreSQL, Redis
 - **Monorepo**: Turborepo, Bun workspaces
 - **Testing**: Vitest, Playwright
-- **Linting**: Biome
+- **Linting**: ESLint, Prettier
 - **CI/CD**: Docker, Docker Compose
 
 ## Project Structure
@@ -18,7 +18,7 @@ A full-stack monorepo template built with **Next.js** + **NestJS** using **Turbo
 │   ├── api/          # NestJS backend API
 │   └── web/          # Next.js frontend
 ├── packages/
-│   ├── config/       # Shared configs (tsconfig, biome, tailwind)
+│   ├── config/       # Shared configs (tsconfig, eslint, prettier, tailwind)
 │   ├── database/     # Prisma schema & client
 │   ├── types/        # Shared TypeScript types
 │   └── ui/           # shadcn/ui component library
@@ -62,17 +62,19 @@ bun run dev
 
 ### Available Scripts
 
-| Command | Description |
-|---------|-------------|
-| `bun run dev` | Start all apps in dev mode |
-| `bun run build` | Build all apps |
-| `bun run lint` | Lint all packages |
-| `bun run test` | Run all tests |
-| `bun run type-check` | Type-check all packages |
-| `bun run db:generate` | Generate Prisma client |
-| `bun run db:migrate` | Run database migrations |
-| `bun run db:studio` | Open Prisma Studio |
-| `bun run storybook` | Start Storybook |
+| Command               | Description                    |
+| --------------------- | ------------------------------ |
+| `bun run dev`         | Start all apps in dev mode     |
+| `bun run build`       | Build all apps                 |
+| `bun run lint`        | Lint all packages              |
+| `bun run format`      | Format all files with Prettier |
+| `bun run check`       | Run ESLint + Prettier check    |
+| `bun run test`        | Run all tests                  |
+| `bun run type-check`  | Type-check all packages        |
+| `bun run db:generate` | Generate Prisma client         |
+| `bun run db:migrate`  | Run database migrations        |
+| `bun run db:studio`   | Open Prisma Studio             |
+| `bun run storybook`   | Start Storybook                |
 
 ## Features
 

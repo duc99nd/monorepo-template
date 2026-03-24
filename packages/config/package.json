@@ -6,11 +6,17 @@
   "types": "./index.d.ts",
   "exports": {
     "./tsconfig": "./tsconfig.base.json",
-    "./biome": "./biome.json",
+    "./eslint": "./eslint.config.mjs",
+    "./prettier": "./prettier.config.mjs",
     "./tailwind": "./tailwind.preset.js",
     "./tailwind.preset": "./tailwind.preset.js"
   },
-  "files": ["tsconfig.base.json", "biome.json", "tailwind.preset.js"],
+  "files": [
+    "tsconfig.base.json",
+    "eslint.config.mjs",
+    "prettier.config.mjs",
+    "tailwind.preset.js"
+  ],
   "dependencies": {
     "tailwindcss-animate": "^1.0.7"
   }
