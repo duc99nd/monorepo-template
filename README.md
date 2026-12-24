@@ -91,4 +91,4 @@ bun run dev
 
 ## License
 
-Private
+[MIT](LICENSE)
